@@ -1,209 +1,66 @@
 # Revana
 
-> A browser-based strategy game engine inspired by classic titles like Travian.
+Host a browser strategy game where players build towns, trade resources and fight for territory across a shared map. Revana takes inspiration from Travian.
 
-**[Live Preview →](https://unkownpr.github.io/Revana/)**
+[Explore the game](https://ssilistre.github.io/Revana/) · [Install locally](#local-installation) · [Türkçe](README.tr.md) · [Français](README.fr.md) · [Deutsch](README.de.md)
 
-![Revana Preview](https://i.hizliresim.com/d7o4wfa.gif)
+## From a capital to a second town
 
----
+Choose the Empire, the Guild or the Order. Each faction has its own buildings and units. Here's how the Empire's main building changes as you upgrade it.
 
-**Read this in other languages:**
-🇹🇷 [Türkçe](./README.tr.md) &nbsp;|&nbsp; 🇫🇷 [Français](./README.fr.md) &nbsp;|&nbsp; 🇩🇪 [Deutsch](./README.de.md)
+| ![Town Hall before the final upgrade](default/1/b7.png) | ![Castle at level 10](default/1/b22.png) |
+| --- | --- |
+| Town Hall · levels 1–9 | Castle · level 10 |
 
-Build towns, forge alliances, and conquer the world — all in your browser. Revana is a self-hosted, open-source game engine built on PHP 8 and MariaDB. Deploy it on any standard web server and run your own strategy game community.
+To [found another town](app/Controllers/MapController.php), raise your capital's main building to level 10 and train **10 colonists** there. Pick an unoccupied resource tile on `/map` and name the settlement. Founding it consumes those colonists and counts toward the server's town limit.
 
----
+## Local installation
 
-## Features
+The preview on GitHub Pages introduces the game. To play, run the PHP application with Composer and MariaDB 10.3+ or MySQL 8+. The [installer](app/Services/InstallService.php) checks for PHP 8.0+ with `mysqli`, `pdo`, `pdo_mysql`, `session`, `gd` and `mbstring`.
 
-| Category | Details |
-|---|---|
-| **Town Building** | 22 building types with multi-level upgrade queues |
-| **Military** | 13 unit types (infantry, cavalry, archers, siege, naval), weapon forging, army upgrades |
-| **Alliances** | Alliance creation, pacts, war declarations, alliance forums |
-| **World Map** | Interactive tile map (plains, resources, water), town settling, scouting |
-| **Economy** | 5-resource production system, storage limits, player-to-player & NPC marketplace |
-| **Missions** | Daily & weekly missions, achievement system |
-| **Social** | Forums, real-time chat, private messages, battle reports |
-| **Admin Panel** | User management, season control, map editor, barbarian spawning, premium config |
-| **Premium** | Optional premium store with configurable packages |
-| **Factions** | 3 playable factions (The Empire, The Guild, The Order) each with unique units & buildings |
-| **Localization** | 7 languages: English, German, French, Italian, Dutch, Romanian, Turkish |
-| **Security** | CSRF protection, rate-limited login, role-based access control |
+In your database client, create an empty database for this installation. Use an account that can create and modify its tables.
 
----
-
-## Tech Stack
-
-- **Backend:** PHP 8.0+, [Fat-Free Framework (F3)](https://fatfreeframework.com/)
-- **Database:** MariaDB / MySQL
-- **Autoloading:** PSR-4 (`Devana\` namespace → `app/`)
-- **Package Manager:** Composer
-- **Frontend:** Vanilla JavaScript, CSS3
-- **Architecture:** MVC + Service Layer
-
----
-
-## Project Structure
-
-```
-revana/
-├── app/
-│   ├── Controllers/    # 24 controllers
-│   ├── Models/         # 21 models + queue variants
-│   ├── Services/       # 34 business logic services
-│   ├── Middleware/     # Auth, CSRF, Admin, Install
-│   ├── Enums/          # ArmyAction, MapTileType, UserRole
-│   └── Helpers/        # AvatarHelper, etc.
-├── ui/                 # F3 HTML templates
-├── language/           # i18n files (en, de, fr, it, nl, ro, tr)
-├── data/               # Static game data
-├── docs/               # GitHub Pages site
-├── default/            # Theme assets (CSS, images)
-├── index.php           # Bootstrap
-├── routes.ini          # 299 routes
-├── config.ini          # DB + game config (not tracked)
-└── revana.sql          # Full database schema + seed data
+```sql
+CREATE DATABASE revana CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 ```
 
----
+In a fresh checkout, the [schema](revana.sql) is named `revana.sql`. The wizard looks for `devana.sql`, so the commands below make a local copy. **Leave the import to the wizard.**
 
-## Quick Start
-
-### Requirements
-
-- PHP 8.0+
-- MariaDB 10.3+ or MySQL 8+
-- Composer
-- Apache/Nginx (or PHP built-in server for development)
-
-### Installation
-
-**1. Clone the repository**
 ```bash
-git clone https://github.com/unkownpr/Revana.git
+git clone https://github.com/ssilistre/Revana.git
 cd Revana
-```
-
-**2. Install dependencies**
-```bash
 composer install
-```
-
-**3. Create the database**
-```bash
-mysql -u root -p -e "CREATE DATABASE revana CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;"
-mysql -u root -p revana < revana.sql
-```
-
-**4. Configure the application**
-```bash
-cp config.example.ini config.ini
-```
-Edit `config.ini` with your database credentials:
-```ini
-[db]
-host = localhost
-port = 3306
-name = revana
-user = your_db_user
-pass = your_db_password
-```
-
-**5. Run the web installer**
-
-Navigate to `http://your-domain/install` and follow the setup wizard to:
-- Configure game settings
-- Create the admin account
-- Set up the first season
-
-**6. (Optional) Development server**
-```bash
+mkdir -p tmp/logs
+cp revana.sql devana.sql
 php -S localhost:8081 index.php
 ```
 
----
+1. Open `http://localhost:8081/install`. PHP needs write access to `tmp/` and permission to create `config.ini` and `install.lock` in the project root.
+2. Set the game title and enter the connection details for `revana`. The [wizard](app/Controllers/InstallController.php) imports the schema and map, applies migrations and writes `config.ini`.
+3. Create the administrator account, choose a faction and name the capital. Check that `install.lock` exists, then sign in at `/login` and visit `/towns` to see the capital.
 
-## Configuration
+Use the built-in server only for local development. On Apache or Nginx, route application requests to `index.php` and block web access to configuration, SQL and lock files. Keep `config.ini` out of Git. It contains the database credentials. Removing `install.lock` reopens the installer.
 
-Key settings in `config.ini` (create from `config.example.ini`):
+## Running a season
 
-```ini
-[db]
-host = localhost
-name = revana
-user = root
-pass = secret
+In `/admin`, check the active season, review the map and set the registration policy before inviting players. The [migrations](app/Services/MigrationService.php) seed a 30-day season if there isn't one yet. Administrators can manage accounts, bots, barbarian camps, premium packages, duplicate IP rules and mail settings.
 
-[game]
-title = Revana
-map_size = 100
-```
+Players balance crops, lumber, stone, iron and gold against storage limits and trade with other players or NPCs. Each faction has 22 building types and 13 unit types. Queue construction, train troops, forge weapons and follow battle reports. Alliances can sign pacts or declare war. Coordinate in forums, chat or private messages, then check daily and weekly missions and achievements.
 
-Runtime game settings (allow duplicate IPs, registration toggle, mail config) are stored in the `config` database table and manageable via the admin panel.
+<details>
+<summary>Code, languages and database tables</summary>
 
----
+[Fat-Free Framework](https://fatfreeframework.com/) loads the [routes](routes.ini). Composer maps `Devana\` to [app/](app/), where controllers call services and models. The [templates](ui/) use JavaScript and [theme assets](default/). [Translations](language/) cover English, German, French, Italian, Dutch, Romanian and Turkish.
 
-## Admin Access
+- `users`, `towns`, `factions`, `alliances` and `map` hold the world state. `config` stores runtime settings.
+- `buildings`, `units` and `weapons` define the faction catalogs.
+- [GameTickService](app/Services/GameTickService.php) processes construction (`c_queue`), training (`u_queue`), forging (`w_queue`), army movements (`a_queue`) and trades (`t_queue`).
+- [Authentication](app/Services/AuthService.php) limits failed sign-ins. [Request handling](index.php) includes role and CSRF checks.
 
-After installation, log in with your admin credentials and navigate to `/admin` for:
+</details>
 
-- **User Management** — view, edit, grant resources, ban players
-- **Season Control** — create, activate, end, and reset game seasons
-- **Map Editor** — paint the world map tile by tile
-- **Barbarian Camps** — spawn and configure NPC opponents
-- **Premium Store** — configure packages and products
-- **Bot Management** — manage NPC bot players
-- **Game Config** — toggle registration, duplicate IP rules, mail settings
+## License and feedback
 
----
+The [Revana Game Engine License](LICENSE) allows free personal and commercial use and deployment. Keep the copyright notice, terms and visible project credit such as “Powered by Revana”. Modification and redistribution require express written permission. Future versions may have different commercial terms.
 
-## Database Schema
-
-The full schema is in `revana.sql`. Key tables:
-
-| Table | Purpose |
-|---|---|
-| `users` | Player accounts |
-| `towns` | Player towns (resources, buildings, army) |
-| `buildings` | Building definitions per faction |
-| `units` | Unit definitions per faction |
-| `weapons` | Weapon & armor definitions |
-| `factions` | The 3 playable factions |
-| `alliances` | Alliance data |
-| `map` | World map tiles |
-| `c_queue` | Construction queue |
-| `u_queue` | Unit training queue |
-| `w_queue` | Weapon crafting queue |
-| `a_queue` | Army movement queue |
-| `t_queue` | Trade offers |
-| `config` | Runtime game configuration |
-
----
-
-## License
-
-This project is licensed under the **Revana Game Engine License**.
-
-- Free to use and deploy
-- Modification and redistribution rights are reserved by the author
-- The author reserves the right to introduce commercial licensing for future versions
-
-See [LICENSE](./LICENSE) for full terms.
-
----
-
-## Contributing
-
-Issues and bug reports are welcome via [GitHub Issues](https://github.com/unkownpr/Revana/issues).
-
-For feature requests or commercial licensing inquiries, open an issue or contact via GitHub.
-
----
-
-<p align="center">
-  <a href="https://unkownpr.github.io/Revana/">Live Preview</a> ·
-  <a href="https://github.com/unkownpr/Revana/issues">Report Bug</a> ·
-  <a href="https://github.com/unkownpr/Revana/blob/main/LICENSE">License</a>
-</p>
+Use [GitHub Issues](https://github.com/ssilistre/Revana/issues) for bugs and feature requests. Contact the author on GitHub for licensing inquiries.

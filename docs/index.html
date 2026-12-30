@@ -288,7 +288,7 @@
       <a href="#features" data-i18n="nav_features">Features</a>
       <a href="#factions" data-i18n="nav_factions">Factions</a>
       <a href="#install" data-i18n="nav_install">Install</a>
-      <a href="https://github.com/unkownpr/Revana" target="_blank">GitHub</a>
+      <a href="https://github.com/ssilistre/Revana" target="_blank" rel="noopener noreferrer">GitHub</a>
     </div>
     <div class="lang-switcher">
       <button class="lang-btn active" onclick="setLang('en')">EN</button>
@@ -307,7 +307,7 @@
     <p class="hero-subtitle" data-i18n="hero_sub">Build · Conquer · Dominate</p>
     <p class="hero-desc" data-i18n="hero_desc">A classic browser-based strategy game engine. Build your empire town by town, forge powerful alliances, wage war on your enemies, and leave your mark on the world map.</p>
     <div class="hero-buttons">
-      <a class="btn btn-primary" href="https://github.com/unkownpr/Revana" target="_blank">★ GitHub</a>
+      <a class="btn btn-primary" href="https://github.com/ssilistre/Revana" target="_blank" rel="noopener noreferrer">★ GitHub</a>
       <a class="btn btn-secondary" href="#install" data-i18n="btn_start">Get Started</a>
     </div>
     <div class="hero-scroll">
@@ -436,42 +436,48 @@
   <!-- INSTALL -->
   <section id="install">
     <p class="section-label" data-i18n="inst_label">Quick Start</p>
-    <h2 class="section-title" data-i18n="inst_title">Get Running in Minutes</h2>
-    <p class="section-desc" data-i18n="inst_desc">Revana is designed to be self-hosted. A standard LAMP/LEMP stack is all you need.</p>
+    <h2 class="section-title" data-i18n="inst_title">Local installation</h2>
+    <p class="section-desc" data-i18n="inst_desc">Use Composer, PHP 8.0+ and MariaDB 10.3+ or MySQL 8+. The wizard checks for mysqli, pdo, pdo_mysql, session, gd and mbstring.</p>
     <div class="steps">
       <div class="step">
         <div class="step-num">1</div>
         <div class="step-content">
-          <h4 data-i18n="s1_title">Clone the Repository</h4>
-          <p data-i18n="s1_text">Run <code>git clone https://github.com/unkownpr/Revana.git</code> then <code>composer install</code> to fetch dependencies.</p>
+          <h4 data-i18n="s1_title">Create an empty database</h4>
+          <p data-i18n="s1_text">Create a database named revana. Give the installer an account that can create and alter tables. The wizard will import the schema.</p>
         </div>
       </div>
       <div class="step">
         <div class="step-num">2</div>
         <div class="step-content">
-          <h4 data-i18n="s2_title">Create the Database</h4>
-          <p data-i18n="s2_text">Create a new MySQL/MariaDB database. The web installer will import all tables and seed data automatically.</p>
+          <h4 data-i18n="s2_title">Clone the repository</h4>
+          <p data-i18n="s2_text">Run these commands in a terminal to install the PHP dependencies.</p>
+          <p><code>git clone https://github.com/ssilistre/Revana.git</code><br>
+             <code>cd Revana</code><br>
+             <code>composer install</code></p>
         </div>
       </div>
       <div class="step">
         <div class="step-num">3</div>
         <div class="step-content">
-          <h4 data-i18n="s3_title">Run the Web Installer</h4>
-          <p data-i18n="s3_text">Navigate to <code>/install</code> in your browser. The wizard checks requirements, imports the database, and creates your admin account.</p>
+          <h4 data-i18n="s3_title">Prepare the local server</h4>
+          <p data-i18n="s3_text">The wizard expects devana.sql. Make a copy of revana.sql and let PHP write to tmp/ and create config.ini and install.lock in the project root.</p>
+          <p><code>mkdir -p tmp/logs</code><br>
+             <code>cp revana.sql devana.sql</code><br>
+             <code>php -S localhost:8081 index.php</code></p>
         </div>
       </div>
       <div class="step">
         <div class="step-num">4</div>
         <div class="step-content">
-          <h4 data-i18n="s4_title">Configure &amp; Launch</h4>
-          <p data-i18n="s4_text">Open the Admin Panel at <code>/admin</code>, create a game season, design the world map, and enable player registration.</p>
+          <h4 data-i18n="s4_title">Run the wizard</h4>
+          <p data-i18n="s4_text">Open http://localhost:8081/install and enter the database details. After the import, create your administrator account, choose a faction and name your capital.</p>
         </div>
       </div>
       <div class="step">
         <div class="step-num">5</div>
         <div class="step-content">
-          <h4 data-i18n="s5_title">Start Playing</h4>
-          <p data-i18n="s5_text">Share your server URL with players. The conquest begins.</p>
+          <h4 data-i18n="s5_title">Explore your world</h4>
+          <p data-i18n="s5_text">Sign in at /login and open /towns to see your capital. Review the active season, map and registration settings in /admin. Keep the built-in PHP server local.</p>
         </div>
       </div>
     </div>
@@ -483,17 +489,17 @@
   <footer>
     <span class="footer-logo">Revana</span>
     <div class="footer-links">
-      <a href="https://github.com/unkownpr/Revana" target="_blank">GitHub</a>
-      <a href="https://github.com/unkownpr/Revana/issues" target="_blank">Issues</a>
-      <a href="https://github.com/unkownpr/Revana/blob/main/LICENSE" target="_blank">License</a>
-      <a href="https://github.com/unkownpr/Revana/blob/main/README.md" target="_blank">Docs</a>
-      <a href="https://ssilistre.dev" target="_blank">ssilistre.dev</a>
+      <a href="https://github.com/ssilistre/Revana" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a href="https://github.com/ssilistre/Revana/issues" target="_blank" rel="noopener noreferrer">Issues</a>
+      <a href="https://github.com/ssilistre/Revana/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">License</a>
+      <a href="https://github.com/ssilistre/Revana/blob/main/README.md" target="_blank" rel="noopener noreferrer">Docs</a>
+      <a href="https://ssilistre.dev" target="_blank" rel="noopener noreferrer">ssilistre.dev</a>
     </div>
     <p style="margin-top:0.75rem;">
-      <span data-i18n="footer_built">Developed &amp; rebuilt with AI</span> &mdash; <a href="https://ssilistre.dev" target="_blank" style="color:var(--accent);">ssilistre.dev</a>
+      <span data-i18n="footer_built">Developed &amp; rebuilt with AI</span> &mdash; <a href="https://ssilistre.dev" target="_blank" rel="noopener noreferrer" style="color:var(--accent);">ssilistre.dev</a>
     </p>
     <p style="margin-top:0.4rem;">
-      &copy; 2026 <a href="https://github.com/unkownpr" target="_blank">unkownpr</a> &mdash; <span data-i18n="footer_copy">Free to use. All rights reserved.</span>
+      &copy; 2026 unkownpr (<a href="https://github.com/ssilistre" target="_blank" rel="noopener noreferrer">@ssilistre</a>) &mdash; <span data-i18n="footer_copy">Free to use. All rights reserved.</span>
     </p>
   </footer>
 
@@ -522,12 +528,12 @@
       gui_name:'The Guild', gui_desc:'Cunning merchants and sea traders. The Guild leverages trade and naval power to outmaneuver opponents. Lower unit costs give them an edge in prolonged conflicts.',
       ord_name:'The Order', ord_desc:'Fierce warriors driven by conquest. The Order fields the most powerful offensive units in the game. High costs, but unmatched on the battlefield.',
       tech_label:'Technology', tech_title:'Built on a Solid Stack', tech_desc:'Revana runs on battle-tested, widely-supported technologies — easy to self-host on any standard web server.',
-      inst_label:'Quick Start', inst_title:'Get Running in Minutes', inst_desc:'Revana is designed to be self-hosted. A standard LAMP/LEMP stack is all you need.',
-      s1_title:'Clone the Repository', s1_text:'Run git clone https://github.com/unkownpr/Revana.git then composer install to fetch dependencies.',
-      s2_title:'Create the Database', s2_text:'Create a new MySQL/MariaDB database. The web installer will import all tables and seed data automatically.',
-      s3_title:'Run the Web Installer', s3_text:'Navigate to /install in your browser. The wizard checks requirements, imports the database, and creates your admin account.',
-      s4_title:'Configure & Launch', s4_text:'Open the Admin Panel at /admin, create a game season, design the world map, and enable player registration.',
-      s5_title:'Start Playing', s5_text:'Share your server URL with players. The conquest begins.',
+      inst_label:'Quick Start', inst_title:'Local installation', inst_desc:'Use Composer, PHP 8.0+ and MariaDB 10.3+ or MySQL 8+. The wizard checks for mysqli, pdo, pdo_mysql, session, gd and mbstring.',
+      s1_title:'Create an empty database', s1_text:'Create a database named revana. Give the installer an account that can create and alter tables. The wizard will import the schema.',
+      s2_title:'Clone the repository', s2_text:'Run these commands in a terminal to install the PHP dependencies.',
+      s3_title:'Prepare the local server', s3_text:'The wizard expects devana.sql. Make a copy of revana.sql and let PHP write to tmp/ and create config.ini and install.lock in the project root.',
+      s4_title:'Run the wizard', s4_text:'Open http://localhost:8081/install and enter the database details. After the import, create your administrator account, choose a faction and name your capital.',
+      s5_title:'Explore your world', s5_text:'Sign in at /login and open /towns to see your capital. Review the active season, map and registration settings in /admin. Keep the built-in PHP server local.',
       footer_built:'Developed & rebuilt with AI', footer_copy:'Free to use. All rights reserved.'
     },
     tr: {
@@ -553,12 +559,12 @@
       gui_name:'Lonca', gui_desc:'Kurnaz tüccarlar ve deniz casusları. Lonca, rakipleri alt etmek için ticaret ve deniz gücünü kullanır. Düşük birim maliyetleri uzun çatışmalarda avantaj sağlar.',
       ord_name:'Tarikat', ord_desc:'Fetih tutkusuyla yanan savaşçılar. Tarikat oyunun en güçlü saldırı birimlerini kullanır. Yüksek maliyet ama savaş alanında eşsiz.',
       tech_label:'Teknoloji', tech_title:'Sağlam Bir Yığın Üzerine İnşa Edildi', tech_desc:'Revana savaşta test edilmiş, geniş çapta desteklenen teknolojiler üzerinde çalışır — herhangi bir standart web sunucusunda kolayca kurulabilir.',
-      inst_label:'Hızlı Başlangıç', inst_title:'Dakikalar İçinde Çalıştır', inst_desc:"Revana kendi sunucuna kurulmak için tasarlanmış. Standart bir LAMP/LEMP yığını tek ihtiyacın.",
-      s1_title:'Depoyu Klonla', s1_text:'git clone https://github.com/unkownpr/Revana.git komutunu çalıştır, ardından composer install ile bağımlılıkları yükle.',
-      s2_title:'Veritabanını Oluştur', s2_text:'Yeni bir MySQL/MariaDB veritabanı oluştur. Web yükleyicisi tüm tabloları ve tohum verilerini otomatik olarak içe aktaracak.',
-      s3_title:'Web Yükleyiciyi Çalıştır', s3_text:"Tarayıcında /install adresine git. Sihirbaz gereksinimleri kontrol eder, veritabanını içe aktarır ve admin hesabını oluşturur.",
-      s4_title:'Yapılandır ve Başlat', s4_text:"/admin adresindeki Yönetim Paneli'ni aç, oyun sezonu oluştur, dünya haritasını tasarla ve oyuncu kaydını etkinleştir.",
-      s5_title:'Oynamaya Başla', s5_text:'Sunucu URL\'ini oyuncularla paylaş. Fetih başlıyor.',
+      inst_label:'Hızlı Başlangıç', inst_title:'Yerel kurulum', inst_desc:'Composer, PHP 8.0+ ve MariaDB 10.3+ veya MySQL 8+ gerekir. Sihirbaz mysqli, pdo, pdo_mysql, session, gd ve mbstring eklentilerini kontrol eder.',
+      s1_title:'Boş veritabanı oluştur', s1_text:'revana adında bir veritabanı oluştur. Kurulumda tablo oluşturma ve değiştirme yetkisi olan bir hesap kullan. Şemayı sihirbaz içe aktarır.',
+      s2_title:'Depoyu klonla', s2_text:'PHP bağımlılıklarını yüklemek için terminalde bu komutları çalıştır.',
+      s3_title:'Yerel sunucuyu hazırla', s3_text:'Sihirbaz devana.sql arar. revana.sql dosyasını bu adla kopyala. PHP, tmp/ dizinine yazabilmeli ve proje kökünde config.ini ile install.lock dosyalarını oluşturabilmeli.',
+      s4_title:'Sihirbazı çalıştır', s4_text:'http://localhost:8081/install adresini aç ve veritabanı bilgilerini gir. İçe aktarma bitince yönetici hesabını oluştur, tarafını seç ve başkentine ad ver.',
+      s5_title:'Oyun dünyanı incele', s5_text:'/login üzerinden giriş yapıp /towns sayfasında başkentini gör. /admin üzerinden etkin sezonu, haritayı ve kayıt ayarlarını kontrol et. PHP’nin yerleşik sunucusunu yalnızca yerelde kullan.',
       footer_built:'Yapay zeka ile geliştirildi ve yeniden inşa edildi', footer_copy:'Ücretsiz kullanım. Tüm haklar saklıdır.'
     },
     fr: {
@@ -584,12 +590,12 @@
       gui_name:'La Guilde', gui_desc:'Marchands rusés et commerçants maritimes. La Guilde exploite le commerce et la puissance navale pour déjouer les adversaires. Des coûts d\'unités réduits leur donnent un avantage dans les conflits prolongés.',
       ord_name:"L'Ordre", ord_desc:"Guerriers féroces animés par la conquête. L'Ordre aligne les unités offensives les plus puissantes du jeu. Coûts élevés, mais inégalés sur le champ de bataille.",
       tech_label:'Technologie', tech_title:'Construit sur une Base Solide', tech_desc:'Revana fonctionne sur des technologies éprouvées et largement supportées — facile à auto-héberger sur n\'importe quel serveur web standard.',
-      inst_label:'Démarrage Rapide', inst_title:'Opérationnel en Minutes', inst_desc:'Revana est conçu pour être auto-hébergé. Un stack LAMP/LEMP standard est tout ce dont vous avez besoin.',
-      s1_title:'Cloner le Dépôt', s1_text:'Exécutez git clone https://github.com/unkownpr/Revana.git puis composer install pour récupérer les dépendances.',
-      s2_title:'Créer la Base de Données', s2_text:"Créez une nouvelle base de données MySQL/MariaDB. L'installateur web importera automatiquement toutes les tables et données.",
-      s3_title:"Lancer l'Assistant d'Installation", s3_text:"Accédez à /install dans votre navigateur. L'assistant vérifie les prérequis, importe la base de données et crée votre compte administrateur.",
-      s4_title:'Configurer et Lancer', s4_text:"Ouvrez le panneau d'administration sur /admin, créez une saison de jeu, concevez la carte du monde et activez l'inscription des joueurs.",
-      s5_title:'Commencer à Jouer', s5_text:"Partagez l'URL de votre serveur avec les joueurs. La conquête commence.",
+      inst_label:'Démarrage rapide', inst_title:'Installation locale', inst_desc:'Utilisez Composer, PHP 8.0+ et MariaDB 10.3+ ou MySQL 8+. L’assistant vérifie les extensions mysqli, pdo, pdo_mysql, session, gd et mbstring.',
+      s1_title:'Créer une base vide', s1_text:'Créez une base nommée revana. Utilisez un compte autorisé à créer et modifier les tables. L’assistant se charge de l’import du schéma.',
+      s2_title:'Cloner le dépôt', s2_text:'Exécutez ces commandes dans un terminal pour installer les dépendances PHP.',
+      s3_title:'Préparer le serveur local', s3_text:'L’assistant attend devana.sql. Copiez revana.sql sous ce nom. PHP doit pouvoir écrire dans tmp/ et créer config.ini et install.lock à la racine du projet.',
+      s4_title:'Lancer l’assistant', s4_text:'Ouvrez http://localhost:8081/install et saisissez les paramètres de connexion à la base. Après l’import, créez le compte administrateur, choisissez une faction et nommez votre capitale.',
+      s5_title:'Découvrir votre monde', s5_text:'Connectez-vous sur /login et ouvrez /towns pour retrouver votre capitale. Vérifiez la saison, la carte et les inscriptions dans /admin. Réservez le serveur intégré de PHP à un usage local.',
       footer_built:"Développé et reconstruit avec l'IA", footer_copy:'Utilisation gratuite. Tous droits réservés.'
     },
     de: {
@@ -615,12 +621,12 @@
       gui_name:'Die Gilde', gui_desc:'Gerissene Händler und Seefahrer. Die Gilde nutzt Handel und Seemacht, um Gegner auszumanövrieren. Niedrigere Einheitenkosten verschaffen ihnen einen Vorteil in langen Konflikten.',
       ord_name:'Der Orden', ord_desc:'Wilde Krieger, angetrieben von Eroberung. Der Orden stellt die mächtigsten Angriffseinheiten des Spiels auf. Hohe Kosten, aber auf dem Schlachtfeld unübertroffen.',
       tech_label:'Technologie', tech_title:'Auf einem soliden Stack gebaut', tech_desc:'Revana läuft auf bewährten, weit verbreiteten Technologien — einfach selbst zu hosten auf jedem Standard-Webserver.',
-      inst_label:'Schnellstart', inst_title:'In Minuten einsatzbereit', inst_desc:'Revana ist für das Selbst-Hosting konzipiert. Ein Standard LAMP/LEMP Stack ist alles, was du brauchst.',
-      s1_title:'Repository klonen', s1_text:'Führe git clone https://github.com/unkownpr/Revana.git aus, dann composer install um Abhängigkeiten zu laden.',
-      s2_title:'Datenbank erstellen', s2_text:'Erstelle eine neue MySQL/MariaDB-Datenbank. Der Web-Installer importiert automatisch alle Tabellen und Seed-Daten.',
-      s3_title:'Web-Installer starten', s3_text:'Öffne /install in deinem Browser. Der Assistent prüft Voraussetzungen, importiert die Datenbank und erstellt dein Admin-Konto.',
-      s4_title:'Konfigurieren & starten', s4_text:'Öffne das Admin-Panel unter /admin, erstelle eine Spielsaison, gestalte die Weltkarte und aktiviere die Spielerregistrierung.',
-      s5_title:'Spielen beginnen', s5_text:'Teile deine Server-URL mit Spielern. Die Eroberung beginnt.',
+      inst_label:'Schnellstart', inst_title:'Lokale Installation', inst_desc:'Du brauchst Composer, PHP 8.0+ und MariaDB 10.3+ oder MySQL 8+. Der Assistent prüft die Erweiterungen mysqli, pdo, pdo_mysql, session, gd und mbstring.',
+      s1_title:'Leere Datenbank anlegen', s1_text:'Lege eine Datenbank namens revana an. Verwende ein Konto, das Tabellen erstellen und ändern darf. Der Assistent importiert das Schema.',
+      s2_title:'Repository klonen', s2_text:'Führe diese Befehle im Terminal aus, um die PHP-Abhängigkeiten zu installieren.',
+      s3_title:'Lokalen Server vorbereiten', s3_text:'Der Assistent erwartet devana.sql. Kopiere revana.sql unter diesem Namen. PHP muss in tmp/ schreiben und im Projektverzeichnis config.ini und install.lock anlegen können.',
+      s4_title:'Assistenten starten', s4_text:'Öffne http://localhost:8081/install und gib die Datenbankverbindung ein. Erstelle nach dem Import das Administratorkonto, wähle eine Fraktion und benenne deine Hauptstadt.',
+      s5_title:'Spielwelt erkunden', s5_text:'Melde dich unter /login an und rufe unter /towns deine Hauptstadt auf. Prüfe unter /admin die aktive Saison, die Karte und die Registrierung. Nutze den integrierten PHP-Server nur lokal.',
       footer_built:'Entwickelt & neu gebaut mit KI', footer_copy:'Kostenlos nutzbar. Alle Rechte vorbehalten.'
     }
   };
