@@ -1,202 +1,66 @@
 # Revana
 
-> Travian gibi klasik strateji oyunlarından ilham alınan tarayıcı tabanlı strateji oyun motoru.
+Revana, kendi sunucunda çalıştırabileceğin, Travian’dan ilham alan bir tarayıcı strateji oyunu. Oyuncular aynı haritada şehir kurar, kaynak takası yapar ve toprak için savaşır.
 
-**[Canlı Önizleme →](https://unkownpr.github.io/Revana/)**
+[Oyunu tanı](https://ssilistre.github.io/Revana/) · [Bilgisayarına kur](#yerel-kurulum) · [English](README.md) · [Français](README.fr.md) · [Deutsch](README.de.md)
 
-![Revana Önizleme](https://i.hizliresim.com/d7o4wfa.gif)
+## Başkentten ikinci şehre
 
----
+İmparatorluk, Lonca ve Tarikat arasından birini seç. Her birinin kendine özgü binaları ve birlikleri var. Örneğin İmparatorluk’ta belediye binasını geliştirdikçe şu değişimi görürsün.
 
-**Diğer dillerde oku:**
-🇬🇧 [English](./README.md) &nbsp;|&nbsp; 🇫🇷 [Français](./README.fr.md) &nbsp;|&nbsp; 🇩🇪 [Deutsch](./README.de.md)
+| ![İmparatorluğun belediye binası](default/1/b7.png) | ![10. seviyede kaleye dönüşen bina](default/1/b22.png) |
+| --- | --- |
+| Belediye binası · 1–9. seviyeler | Kale · 10. seviye |
 
----
+[İkinci şehrini kurmak](app/Controllers/MapController.php) için başkentteki ana binayı 10. seviyeye çıkar ve orada **10 yerleşimci** eğit. `/map` üzerinden boş bir kaynak arazisi seçip şehrine ad ver. Yeni şehri kurduğunda bu 10 yerleşimci başkentten ayrılır. Sunucunun şehir sınırı tüm yerleşimlerin için geçerli.
 
-Şehirler kur, ittifaklar yap, dünyayı fethet — hepsi tarayıcından. Revana, PHP 8 ve MariaDB üzerine inşa edilmiş, kendi sunucuna kurulabilir açık kaynaklı bir oyun motorudur. Herhangi bir standart web sunucusuna kurarak kendi strateji oyun topluluğunu başlatabilirsin.
+## Yerel kurulum
 
----
+GitHub Pages’te oyunun tanıtımı yer alıyor. Oynamak için PHP uygulamasını Composer ve MariaDB 10.3+ veya MySQL 8+ ile çalıştır. [Kurulum sihirbazı](app/Services/InstallService.php) PHP 8.0+ sürümünü ve `mysqli`, `pdo`, `pdo_mysql`, `session`, `gd`, `mbstring` eklentilerini kontrol eder.
 
-## Özellikler
+Veritabanı istemcisinde bu kurulum için boş bir veritabanı oluştur. Bağlanacağın hesabın bu veritabanında tablo oluşturma ve değiştirme yetkisi olmalı.
 
-| Kategori | Detaylar |
-|---|---|
-| **Şehir İnşaatı** | Çok kademeli yükseltme kuyruklu 22 farklı bina türü |
-| **Askeri Sistem** | 13 birlik türü (piyade, süvari, okçu, kuşatma, deniz), silah dövme, ordu yükseltme |
-| **İttifaklar** | İttifak kurma, anlaşmalar, savaş ilanı, ittifak forumları |
-| **Dünya Haritası** | Etkileşimli karo harita (ova, kaynak, su), şehir kurma, keşif |
-| **Ekonomi** | 5 kaynak üretimi, depolama limitleri, oyuncu-oyuncuya ve NPC pazar sistemi |
-| **Görevler** | Günlük ve haftalık görevler, başarım sistemi |
-| **Sosyal** | Forumlar, gerçek zamanlı sohbet, özel mesajlar, savaş raporları |
-| **Yönetim Paneli** | Kullanıcı yönetimi, sezon kontrolü, harita editörü, barbar kamp yönetimi, premium yapılandırma |
-| **Premium** | Yapılandırılabilir paketli isteğe bağlı premium mağaza |
-| **Fraksiyonlar** | 3 oynanabilir fraksiyon (İmparatorluk, Lonca, Tarikat) — her biri kendine özgü birim ve binalar |
-| **Yerelleştirme** | 7 dil: İngilizce, Almanca, Fransızca, İtalyanca, Felemenkçe, Rumence, Türkçe |
-| **Güvenlik** | CSRF koruması, giriş denemesi sınırı, rol tabanlı erişim kontrolü |
-
----
-
-## Teknoloji Yığını
-
-- **Arka Uç:** PHP 8.0+, [Fat-Free Framework (F3)](https://fatfreeframework.com/)
-- **Veritabanı:** MariaDB / MySQL
-- **Otomatik Yükleme:** PSR-4 (`Devana\` namespace → `app/`)
-- **Paket Yöneticisi:** Composer
-- **Ön Yüz:** Vanilla JavaScript, CSS3
-- **Mimari:** MVC + Servis Katmanı
-
----
-
-## Proje Yapısı
-
-```
-revana/
-├── app/
-│   ├── Controllers/    # 24 kontrolcü
-│   ├── Models/         # 21 model + kuyruk varyantları
-│   ├── Services/       # 34 iş mantığı servisi
-│   ├── Middleware/     # Auth, CSRF, Admin, Install
-│   ├── Enums/          # ArmyAction, MapTileType, UserRole
-│   └── Helpers/        # AvatarHelper, vb.
-├── ui/                 # F3 HTML şablonları
-├── language/           # i18n dosyaları (en, de, fr, it, nl, ro, tr)
-├── data/               # Statik oyun verileri
-├── docs/               # GitHub Pages sitesi
-├── default/            # Tema varlıkları (CSS, görseller)
-├── index.php           # Başlatıcı
-├── routes.ini          # 299 rota
-├── config.ini          # Veritabanı + oyun ayarları (takip edilmiyor)
-└── revana.sql          # Tam veritabanı şeması + tohum verisi
+```sql
+CREATE DATABASE revana CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 ```
 
----
+Depodaki [şema dosyasının](revana.sql) adı `revana.sql`. Sihirbaz `devana.sql` aradığı için aşağıdaki komutlar yeni kurulumda bu adla bir kopya oluşturur. **SQL dosyasını içe aktarma işini sihirbaza bırak.**
 
-## Hızlı Başlangıç
-
-### Gereksinimler
-
-- PHP 8.0+
-- MariaDB 10.3+ veya MySQL 8+
-- Composer
-- Apache/Nginx (geliştirme için PHP yerleşik sunucusu)
-
-### Kurulum — Adım Adım
-
-**1. Depoyu klonla**
 ```bash
-git clone https://github.com/unkownpr/Revana.git
+git clone https://github.com/ssilistre/Revana.git
 cd Revana
-```
-
-**2. Bağımlılıkları yükle**
-```bash
 composer install
-```
-
-**3. Veritabanını oluştur**
-```bash
-mysql -u root -p -e "CREATE DATABASE revana CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;"
-```
-
-**4. Web kurulum sihirbazını çalıştır**
-
-Tarayıcında `http://alan-adiniz/install` adresine git. Sihirbaz şunları yapacaktır:
-- Sunucu gereksinimlerini kontrol eder (PHP, PDO, GD)
-- Veritabanı bağlantısını kurar ve tüm tabloları oluşturur
-- Admin hesabını ve ilk şehri oluşturur
-- `config.ini` dosyasını yazar ve kurulumu kilitler
-
-**5. Admin paneline giriş yap**
-
-`/admin` adresine git ve oyun sezonunu, haritayı ve kayıt ayarlarını yapılandır.
-
-**6. (İsteğe bağlı) Geliştirme sunucusu**
-```bash
+mkdir -p tmp/logs
+cp revana.sql devana.sql
 php -S localhost:8081 index.php
 ```
 
----
+1. `http://localhost:8081/install` adresini aç. PHP’nin `tmp/` dizinine yazabilmesi ve proje kökünde `config.ini` ile `install.lock` dosyalarını oluşturabilmesi gerekiyor.
+2. Oyunun adını ve `revana` veritabanının bağlantı bilgilerini gir. [Sihirbaz](app/Controllers/InstallController.php) şemayı ve haritayı yükler, veritabanı güncellemelerini uygular ve `config.ini` dosyasını yazar.
+3. Yönetici hesabını oluştur, tarafını seç ve başkentine ad ver. `install.lock` dosyasının oluştuğunu kontrol et. `/login` üzerinden giriş yapıp `/towns` sayfasında başkentini görebilirsin.
 
-## Yapılandırma
+PHP’nin yerleşik sunucusunu yalnızca yerel geliştirmede kullan. Apache veya Nginx üzerinde uygulama isteklerini `index.php` dosyasına yönlendir. Yapılandırma, SQL ve kilit dosyalarına web üzerinden erişimi kapat. Veritabanı bağlantı bilgilerini içeren `config.ini` dosyasını Git’e ekleme. `install.lock` silinirse kurulum sihirbazı yeniden açılır.
 
-`config.ini` dosyasındaki temel ayarlar (`config.example.ini` dosyasından oluştur):
+## Sezon yönetimi
 
-```ini
-[db]
-host = localhost
-port = 3306
-name = revana
-user = veritabani_kullanicisi
-pass = veritabani_sifresi
+Oyuncuları davet etmeden önce `/admin` üzerinden etkin sezonu, haritayı ve kayıt ayarlarını gözden geçir. Henüz sezon yoksa [veritabanı güncellemeleri](app/Services/MigrationService.php) 30 günlük bir sezon oluşturur. Yönetim panelinden hesapları, botları, barbar kamplarını, premium paketleri, aynı IP’den kayıt kurallarını ve posta ayarlarını yönetebilirsin.
 
-[game]
-title = Revana
-map_size = 100
-```
+Tahıl, odun, taş, demir ve altın üretimini depo kapasitesine göre planla. Diğer oyuncularla veya NPC’lerle ticaret yap. Her tarafın 22 bina ve 13 birlik türü var. İnşaatları sıraya al, birlik eğit, silah üret ve savaş raporlarını incele. İttifaklar anlaşma yapabilir veya savaş ilan edebilir. Forumda, sohbette ve özel mesajlarda plan yapabilir, günlük ve haftalık görevlerle başarımlarını takip edebilirsin.
 
-Çalışma zamanı oyun ayarları (yinelenen IP izni, kayıt açık/kapalı, posta yapılandırması) `config` veritabanı tablosunda saklanır ve admin paneli üzerinden yönetilebilir.
+<details>
+<summary>Kod, diller ve veritabanı tabloları</summary>
 
----
+[Fat-Free Framework](https://fatfreeframework.com/) uygulamanın [rotalarını](routes.ini) yükler. Composer, `Devana\` ad alanını [app/](app/) dizinine eşler. Buradaki denetleyiciler servisleri ve modelleri çağırır. [Şablonlar](ui/) JavaScript ve [tema dosyalarını](default/) kullanır. [Dil dosyaları](language/) İngilizce, Almanca, Fransızca, İtalyanca, Felemenkçe, Rumence ve Türkçeyi kapsar.
 
-## Admin Paneli
+- `users`, `towns`, `factions`, `alliances` ve `map` oyun dünyasının durumunu, `config` ise çalışma ayarlarını tutar.
+- `buildings`, `units` ve `weapons` her tarafın bina, birlik ve silahlarını tanımlar.
+- [GameTickService](app/Services/GameTickService.php) inşaat (`c_queue`), eğitim (`u_queue`), silah üretimi (`w_queue`), ordu hareketi (`a_queue`) ve ticaret (`t_queue`) kuyruklarını işler.
+- [Kimlik doğrulama servisi](app/Services/AuthService.php) başarısız girişleri sınırlar. [İstekler işlenirken](index.php) rol ve CSRF kontrolleri uygulanır.
 
-Kurulumdan sonra admin kimlik bilgilerinle giriş yap ve `/admin` adresine git:
+</details>
 
-- **Kullanıcı Yönetimi** — Oyuncuları görüntüle, düzenle, kaynak ver, yasakla
-- **Sezon Kontrolü** — Oyun sezonlarını oluştur, etkinleştir, bitir ve sıfırla
-- **Harita Editörü** — Dünya haritasını karo karo boyat
-- **Barbar Kampları** — NPC rakipler oluştur ve yapılandır
-- **Premium Mağaza** — Paket ve ürünleri yapılandır
-- **Bot Yönetimi** — NPC bot oyuncuları yönet
-- **Oyun Ayarları** — Kayıt, yinelenen IP kuralları, posta ayarlarını değiştir
+## Lisans ve geri bildirim
 
----
+[Revana Game Engine License](LICENSE) kişisel ve ticari kullanıma ve sunucuda ücretsiz çalıştırmaya izin verir. Telif bildirimini, lisans koşullarını ve “Powered by Revana” gibi görünür bir proje atfını koru. Değişiklik ve yeniden dağıtım için açık yazılı izin gerekir. Gelecek sürümlerin ticari koşulları değişebilir.
 
-## Veritabanı Şeması
-
-Tam şema `revana.sql` dosyasındadır. Temel tablolar:
-
-| Tablo | Amaç |
-|---|---|
-| `users` | Oyuncu hesapları |
-| `towns` | Oyuncu şehirleri (kaynaklar, binalar, ordu) |
-| `buildings` | Fraksiyon başına bina tanımları |
-| `units` | Fraksiyon başına birlik tanımları |
-| `weapons` | Silah ve zırh tanımları |
-| `factions` | 3 oynanabilir fraksiyon |
-| `alliances` | İttifak verileri |
-| `map` | Dünya haritası karoları |
-| `c_queue` | İnşaat kuyruğu |
-| `u_queue` | Birlik eğitim kuyruğu |
-| `w_queue` | Silah üretim kuyruğu |
-| `a_queue` | Ordu hareketi kuyruğu |
-| `t_queue` | Ticaret teklifleri |
-| `config` | Çalışma zamanı oyun yapılandırması |
-
----
-
-## Lisans
-
-Bu proje **Revana Oyun Motoru Lisansı** ile lisanslanmıştır.
-
-- Kullanım ve dağıtım ücretsizdir
-- Değiştirme ve yeniden dağıtım hakları yazar tarafından saklıdır
-- Yazar, gelecekteki sürümler için ticari lisanslama hakkını saklı tutar
-
-Tam koşullar için [LICENSE](./LICENSE) dosyasına bakın.
-
----
-
-## Diğer Diller
-
-- [English README](./README.md)
-- [Français README](./README.fr.md)
-- [Deutsch README](./README.de.md)
-
----
-
-<p align="center">
-  <a href="https://unkownpr.github.io/Revana/">Canlı Önizleme</a> ·
-  <a href="https://github.com/unkownpr/Revana/issues">Hata Bildir</a> ·
-  <a href="https://github.com/unkownpr/Revana/blob/main/LICENSE">Lisans</a>
-</p>
+Hata bildirimleri ve özellik istekleri için [GitHub Issues](https://github.com/ssilistre/Revana/issues) sayfasını kullan. Lisansla ilgili sorular için GitHub üzerinden proje sahibiyle iletişime geç.

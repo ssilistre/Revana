@@ -1,202 +1,66 @@
 # Revana
 
-> Eine browserbasierte Strategie-Spiel-Engine, inspiriert von Klassikern wie Travian.
+Betreibe ein Strategiespiel im Browser, in dem die Spieler auf einer gemeinsamen Karte Städte gründen, Rohstoffe handeln und um Gebiete kämpfen. Revana orientiert sich an Travian.
 
-**[Live-Vorschau →](https://unkownpr.github.io/Revana/)**
+[Spiel ansehen](https://ssilistre.github.io/Revana/) · [Lokal installieren](#lokale-installation) · [English](README.md) · [Türkçe](README.tr.md) · [Français](README.fr.md)
 
-![Revana Vorschau](https://i.hizliresim.com/d7o4wfa.gif)
+## Von der Hauptstadt zur zweiten Stadt
 
----
+Wähle das Imperium, die Gilde oder den Orden. Jede Fraktion hat eigene Gebäude und Einheiten. So verändert sich das Hauptgebäude des Imperiums beim Ausbau.
 
-**In anderen Sprachen lesen:**
-🇬🇧 [English](./README.md) &nbsp;|&nbsp; 🇹🇷 [Türkçe](./README.tr.md) &nbsp;|&nbsp; 🇫🇷 [Français](./README.fr.md)
+| ![Rathaus des Imperiums](default/1/b7.png) | ![Burg auf Stufe 10](default/1/b22.png) |
+| --- | --- |
+| Rathaus · Stufen 1–9 | Burg · Stufe 10 |
 
----
+Um [eine weitere Stadt zu gründen](app/Controllers/MapController.php), baue das Hauptgebäude deiner Hauptstadt auf Stufe 10 aus und bilde dort **10 Siedler** aus. Wähle auf `/map` ein freies Rohstofffeld und gib der Stadt einen Namen. Bei der Gründung verlassen die zehn Siedler die Hauptstadt. Die neue Stadt zählt zum Stadtlimit des Servers.
 
-Baue Städte, schmiede Allianzen und erobere die Welt — alles im Browser. Revana ist eine selbst-gehostete Open-Source-Spiel-Engine auf Basis von PHP 8 und MariaDB. Setze sie auf jedem Standard-Webserver ein und betreibe deine eigene Strategie-Spiel-Community.
+## Lokale Installation
 
----
+Auf GitHub Pages findest du eine Vorschau. Zum Spielen brauchst du die PHP-Anwendung mit Composer sowie MariaDB 10.3+ oder MySQL 8+. Der [Installationsassistent](app/Services/InstallService.php) prüft, ob PHP 8.0+ und die Erweiterungen `mysqli`, `pdo`, `pdo_mysql`, `session`, `gd` und `mbstring` vorhanden sind.
 
-## Funktionen
+Lege im Datenbankclient eine leere Datenbank für das Spiel an. Verwende für die Installation ein Konto, das darin Tabellen anlegen und ändern darf.
 
-| Kategorie | Details |
-|---|---|
-| **Stadtbau** | 22 Gebäudetypen mit mehrstufigen Ausbau-Warteschlangen |
-| **Militärsystem** | 13 Einheitentypen (Infanterie, Kavallerie, Bogenschützen, Belagerung, Marine), Waffenschmieden, Aufwertungen |
-| **Allianzen** | Allianzgründung, Pakte, Kriegserklärungen, Allianzforen |
-| **Weltkarte** | Interaktive Kachelkarte (Ebenen, Ressourcen, Wasser), Städtegründung, Erkundung |
-| **Wirtschaft** | 5-Ressourcen-Produktion, Lagerlimits, Spieler-zu-Spieler- und NPC-Marktplatz |
-| **Missionen** | Tägliche und wöchentliche Missionen, Errungenschaften-System |
-| **Soziales** | Foren, Echtzeit-Chat, private Nachrichten, Kampfberichte |
-| **Admin-Panel** | Benutzerverwaltung, Saisonkontrolle, Karteneditor, Barbarenlager, Premium-Konfiguration |
-| **Premium** | Optionaler Premium-Shop mit konfigurierbaren Paketen |
-| **Fraktionen** | 3 spielbare Fraktionen (Das Imperium, Die Gilde, Der Orden) — jede mit einzigartigen Einheiten & Gebäuden |
-| **Lokalisierung** | 7 Sprachen: Englisch, Deutsch, Französisch, Italienisch, Niederländisch, Rumänisch, Türkisch |
-| **Sicherheit** | CSRF-Schutz, Anmeldeversuche-Begrenzung, rollenbasierte Zugriffskontrolle |
-
----
-
-## Tech-Stack
-
-- **Backend:** PHP 8.0+, [Fat-Free Framework (F3)](https://fatfreeframework.com/)
-- **Datenbank:** MariaDB / MySQL
-- **Autoloading:** PSR-4 (`Devana\` Namespace → `app/`)
-- **Paketmanager:** Composer
-- **Frontend:** Vanilla JavaScript, CSS3
-- **Architektur:** MVC + Service Layer
-
----
-
-## Projektstruktur
-
-```
-revana/
-├── app/
-│   ├── Controllers/    # 24 Controller
-│   ├── Models/         # 21 Modelle + Warteschlangen-Varianten
-│   ├── Services/       # 34 Business-Logic-Services
-│   ├── Middleware/     # Auth, CSRF, Admin, Install
-│   ├── Enums/          # ArmyAction, MapTileType, UserRole
-│   └── Helpers/        # AvatarHelper, usw.
-├── ui/                 # F3 HTML-Templates
-├── language/           # i18n-Dateien (en, de, fr, it, nl, ro, tr)
-├── data/               # Statische Spieldaten
-├── docs/               # GitHub Pages Website
-├── default/            # Theme-Assets (CSS, Bilder)
-├── index.php           # Bootstrap
-├── routes.ini          # 299 Routen
-├── config.ini          # DB + Spielkonfiguration (nicht versioniert)
-└── revana.sql          # Vollständiges Datenbankschema + Seed-Daten
+```sql
+CREATE DATABASE revana CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 ```
 
----
+Im Repository heißt die [Schemadatei](revana.sql) `revana.sql`. Der Assistent erwartet `devana.sql`. Die folgenden Befehle legen dafür im frisch geklonten Projekt eine Kopie an. **Den Import übernimmt der Assistent.**
 
-## Schnellstart
-
-### Voraussetzungen
-
-- PHP 8.0+
-- MariaDB 10.3+ oder MySQL 8+
-- Composer
-- Apache/Nginx (oder PHP Built-in Server für Entwicklung)
-
-### Installation — Schritt für Schritt
-
-**1. Repository klonen**
 ```bash
-git clone https://github.com/unkownpr/Revana.git
+git clone https://github.com/ssilistre/Revana.git
 cd Revana
-```
-
-**2. Abhängigkeiten installieren**
-```bash
 composer install
-```
-
-**3. Datenbank erstellen**
-```bash
-mysql -u root -p -e "CREATE DATABASE revana CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;"
-```
-
-**4. Web-Installationsassistenten ausführen**
-
-Öffne `http://deine-domain/install` im Browser. Der Assistent:
-- Prüft Server-Voraussetzungen (PHP, PDO, GD)
-- Stellt Datenbankverbindung her und erstellt alle Tabellen
-- Legt Admin-Konto und erste Stadt an
-- Schreibt `config.ini` und sperrt den Installer
-
-**5. Admin-Panel aufrufen**
-
-Gehe zu `/admin`, um Spielsaison, Karte und Registrierungseinstellungen zu konfigurieren.
-
-**6. (Optional) Entwicklungsserver**
-```bash
+mkdir -p tmp/logs
+cp revana.sql devana.sql
 php -S localhost:8081 index.php
 ```
 
----
+1. Öffne `http://localhost:8081/install`. PHP muss in `tmp/` schreiben und im Projektverzeichnis `config.ini` und `install.lock` anlegen können.
+2. Gib den Spieltitel und die Verbindungsdaten für `revana` ein. Der [Assistent](app/Controllers/InstallController.php) importiert das Schema und die Karte, führt die Migrationen aus und schreibt `config.ini`.
+3. Erstelle das Administratorkonto, wähle eine Fraktion und benenne deine Hauptstadt. Prüfe, ob `install.lock` existiert. Melde dich unter `/login` an und rufe deine Hauptstadt über `/towns` auf.
 
-## Konfiguration
+Verwende den integrierten PHP-Server nur für die lokale Entwicklung. Leite Anfragen an die Anwendung bei Apache oder Nginx an `index.php` weiter. Sperre den Webzugriff auf Konfigurationsdateien, SQL-Dateien und die Sperrdatei. Nimm `config.ini` wegen der Datenbankzugangsdaten nicht in Git auf. Das Löschen von `install.lock` aktiviert den Assistenten erneut.
 
-Schlüsseleinstellungen in `config.ini` (aus `config.example.ini` erstellen):
+## Eine Saison verwalten
 
-```ini
-[db]
-host = localhost
-port = 3306
-name = revana
-user = datenbank_benutzer
-pass = datenbank_passwort
+Prüfe unter `/admin` die aktive Saison, die Karte und die Registrierungsregeln, bevor du Spieler einlädst. Die [Migrationen](app/Services/MigrationService.php) legen eine Saison von 30 Tagen an, falls noch keine existiert. Im Adminbereich verwaltest du auch Konten, Bots, Barbarenlager, Premiumpakete, Regeln für gemeinsam genutzte IP-Adressen und den Mailversand.
 
-[game]
-title = Revana
-map_size = 100
-```
+Plane die Produktion von Getreide, Holz, Stein, Eisen und Gold nach deiner Lagerkapazität und handle mit anderen Spielern oder NPCs. Jede Fraktion hat 22 Gebäudetypen und 13 Einheitentypen. Gib Bauaufträge, bilde Truppen aus, schmiede Waffen und lies Kampfberichte. Allianzen können Pakte schließen oder Kriege erklären. Stimme dich über Foren, Chat und private Nachrichten ab und verfolge deine täglichen und wöchentlichen Missionen sowie deine Erfolge.
 
-Laufzeit-Spieleinstellungen (Duplikat-IP-Erlaubnis, Registrierungs-Toggle, Mail-Konfiguration) werden in der `config`-Datenbanktabelle gespeichert und über das Admin-Panel verwaltet.
+<details>
+<summary>Code, Sprachen und Datenbanktabellen</summary>
 
----
+Das [Fat-Free Framework](https://fatfreeframework.com/) lädt die [Routen](routes.ini). Composer ordnet den Namensraum `Devana\` dem Verzeichnis [app/](app/) zu. Dort greifen Controller auf Dienste und Modelle zu. Die [Vorlagen](ui/) verwenden JavaScript und [Designdateien](default/). Die [Sprachdateien](language/) umfassen Englisch, Deutsch, Französisch, Italienisch, Niederländisch, Rumänisch und Türkisch.
 
-## Admin-Panel
+- `users`, `towns`, `factions`, `alliances` und `map` speichern den Zustand der Spielwelt. `config` enthält die Spieleinstellungen.
+- `buildings`, `units` und `weapons` legen die Kataloge der Fraktionen fest.
+- [GameTickService](app/Services/GameTickService.php) verarbeitet Warteschlangen für Bau (`c_queue`), Ausbildung (`u_queue`), Schmiede (`w_queue`), Truppenbewegungen (`a_queue`) und Handel (`t_queue`).
+- Der [Anmeldedienst](app/Services/AuthService.php) begrenzt fehlgeschlagene Anmeldeversuche. Bei der [Verarbeitung von Anfragen](index.php) prüft die Anwendung Rollen und CSRF-Tokens.
 
-Nach der Installation mit Admin-Zugangsdaten einloggen und `/admin` aufrufen:
+</details>
 
-- **Benutzerverwaltung** — Spieler ansehen, bearbeiten, Ressourcen vergeben, sperren
-- **Saisonkontrolle** — Spielsaisonen erstellen, aktivieren, beenden und zurücksetzen
-- **Karteneditor** — Weltkarte kachelweise bemalen
-- **Barbarenlager** — NPC-Gegner erstellen und konfigurieren
-- **Premium-Shop** — Pakete und Produkte konfigurieren
-- **Bot-Verwaltung** — NPC-Bot-Spieler verwalten
-- **Spielkonfiguration** — Registrierung, IP-Regeln, Mail-Einstellungen umschalten
+## Lizenz und Rückmeldungen
 
----
+Die [Revana Game Engine License](LICENSE) erlaubt die kostenlose private und kommerzielle Nutzung und Bereitstellung. Behalte den Urheberrechtshinweis, die Bedingungen und einen sichtbaren Projekthinweis wie „Powered by Revana“ bei. Änderungen und Weitergabe erfordern eine ausdrückliche schriftliche Erlaubnis. Für künftige Versionen können andere kommerzielle Bedingungen gelten.
 
-## Datenbankschema
-
-Das vollständige Schema befindet sich in `revana.sql`. Wichtige Tabellen:
-
-| Tabelle | Zweck |
-|---|---|
-| `users` | Spielerkonten |
-| `towns` | Spielerstädte (Ressourcen, Gebäude, Armee) |
-| `buildings` | Gebäudedefinitionen pro Fraktion |
-| `units` | Einheitendefinitionen pro Fraktion |
-| `weapons` | Waffen- & Rüstungsdefinitionen |
-| `factions` | Die 3 spielbaren Fraktionen |
-| `alliances` | Allianzdaten |
-| `map` | Weltkarten-Kacheln |
-| `c_queue` | Bauwarteschlange |
-| `u_queue` | Einheitentrainingswarteschlange |
-| `w_queue` | Waffenherstellungswarteschlange |
-| `a_queue` | Armee-Bewegungswarteschlange |
-| `t_queue` | Handelsangebote |
-| `config` | Laufzeit-Spielkonfiguration |
-
----
-
-## Lizenz
-
-Dieses Projekt steht unter der **Revana Game Engine License**.
-
-- Nutzung und Deployment kostenlos
-- Änderungs- und Weitergaberechte sind dem Autor vorbehalten
-- Der Autor behält sich das Recht vor, für zukünftige Versionen eine kommerzielle Lizenzierung einzuführen
-
-Vollständige Bedingungen siehe [LICENSE](./LICENSE).
-
----
-
-## Andere Sprachen
-
-- [English README](./README.md)
-- [Türkçe README](./README.tr.md)
-- [Français README](./README.fr.md)
-
----
-
-<p align="center">
-  <a href="https://unkownpr.github.io/Revana/">Live-Vorschau</a> ·
-  <a href="https://github.com/unkownpr/Revana/issues">Fehler melden</a> ·
-  <a href="https://github.com/unkownpr/Revana/blob/main/LICENSE">Lizenz</a>
-</p>
+Melde Fehler und Funktionswünsche über [GitHub Issues](https://github.com/ssilistre/Revana/issues). Wende dich bei Lizenzfragen auf GitHub an den Autor.
